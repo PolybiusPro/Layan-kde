@@ -1,0 +1,27 @@
+# LayanLight (light). Same palette and opacity as konsole/LayanLight.colorscheme.
+background = #ffffff
+foreground = #333333
+cursor-color = #333333
+cursor-text = #ffffff
+selection-background = #5657f5
+selection-foreground = #ffffff
+palette = 0=#eaeaf4
+palette = 1=#bf0303
+palette = 2=#006e28
+palette = 3=#b08000
+palette = 4=#5657f5
+palette = 5=#e040fb
+palette = 6=#00788c
+palette = 7=#333333
+palette = 8=#dcdce6
+palette = 9=#dc3c3c
+palette = 10=#28a050
+palette = 11=#c89628
+palette = 12=#6465ff
+palette = 13=#f064ff
+palette = 14=#28aabe
+palette = 15=#1e1e1e
+background-opacity = 0.86
+background-blur = true
+# Color the header bar and tabs from this theme.
+window-theme = ghostty

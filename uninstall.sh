@@ -16,6 +16,7 @@ LOOKFEEL_DIR="/usr/share/plasma/look-and-feel"
 KVANTUM_DIR="/usr/share/Kvantum"
 WALLPAPER_DIR="/usr/share/wallpapers"
 KONSOLE_DIR="/usr/share/konsole"
+GHOSTTY_DIR="/usr/share/ghostty"
 ICONS_DIR="/usr/share/icons"
 GTK_THEMES_DIR="/usr/share/themes"
 
@@ -67,5 +68,9 @@ rm -fv "${KONSOLE_DIR}/Layan.colorscheme" \
       "${KONSOLE_DIR}/LayanLight.profile" \
       "${KONSOLE_DIR}/Layan.colors" \
       "${KONSOLE_DIR}/LayanLight.colors"
+
+rm -fv "${GHOSTTY_DIR}/themes/Layan" \
+      "${GHOSTTY_DIR}/themes/LayanLight" \
+      "${GHOSTTY_DIR}/layan-titlebar.css"
 
 echo "Uninstall finished..."

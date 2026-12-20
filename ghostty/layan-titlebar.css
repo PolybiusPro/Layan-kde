@@ -1,0 +1,88 @@
+/* Ghostty header bar styled like the Layan Aurorae titlebar: slim bar, 16px dots,
+   icons on hover. Used through gtk-custom-css, for both Layan and LayanLight. */
+
+window.csd {
+  border-radius: 8px;
+}
+
+/* The long selectors are needed to outrank libadwaita's own. */
+toolbarview > .top-bar .collapse-spacing {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+headerbar,
+toolbarview > .top-bar .collapse-spacing headerbar {
+  min-height: 28px;
+}
+
+headerbar > windowhandle > box,
+toolbarview > .top-bar .collapse-spacing headerbar > windowhandle > box {
+  padding: 2px 11px 2px 6px;
+}
+
+headerbar button,
+headerbar menubutton > button,
+headerbar splitbutton > button {
+  min-height: 22px;
+  min-width: 22px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+headerbar .title {
+  font-weight: normal;
+}
+
+windowcontrols {
+  border-spacing: 12px;
+}
+
+headerbar windowcontrols > .icon {
+  margin: 0 6px;
+}
+
+headerbar windowcontrols > button,
+headerbar windowcontrols > button:hover,
+headerbar windowcontrols > button:active {
+  min-width: 16px;
+  min-height: 16px;
+  padding: 0;
+  margin: 0;
+  background: none;
+  box-shadow: none;
+}
+
+windowcontrols > button > image,
+windowcontrols > button:backdrop > image {
+  min-width: 16px;
+  min-height: 16px;
+  padding: 0;
+  border-radius: 8px;
+  -gtk-icon-size: 10px;
+  background: alpha(#b2b2b2, 0.5);
+}
+
+windowcontrols > button:backdrop > image {
+  background: alpha(#888888, 0.48);
+}
+
+/* On hover the icon takes the header bar's text color. */
+windowcontrols > button:not(:hover):not(:active) > image {
+  color: transparent;
+}
+
+windowcontrols > button:hover > image,
+windowcontrols > button:active > image {
+  background: alpha(#b2b2b2, 0.5);
+}
+
+windowcontrols > button.close:hover > image {
+  color: #ffffff;
+  background: #ff5555;
+}
+
+windowcontrols > button.close:active > image {
+  color: #ffffff;
+  background: #5657f5;
+}

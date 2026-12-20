@@ -15,6 +15,7 @@ In this repository you'll find:
 - Plasma Look-and-Feel Themes
 - GTK 3 and GTK 4 themes (Layan and Layan-light), including libadwaita apps
 - Konsole color schemes and translucent profiles (matching Dolphin)
+- Ghostty themes (Layan and LayanLight) and a matching header bar style
 - layan-dark-cursors, layan-light-cursors and layan-darker-cursors (rounded, derived from Breeze Dark)
 
 ## Installation
@@ -32,6 +33,22 @@ who ran `sudo` after files are installed. Use `--apply-light` for the light vari
 
 In Konsole, choose the **Layan** or **LayanLight** profile under Settings → Profiles.
 Both use blurred transparency and the same purple accent (`#5657f5`) as Dolphin.
+
+## Ghostty
+
+`install.sh` installs the **Layan** and **LayanLight** themes to `/usr/share/ghostty/themes`. They
+use the Konsole palettes, with the same opacity and blur. To use one, add this to
+`~/.config/ghostty/config.ghostty`:
+
+```
+theme = Layan
+window-decoration = client
+gtk-custom-css = /usr/share/ghostty/layan-titlebar.css
+```
+
+The last two lines are optional. They keep Ghostty's own header bar, with its tab and menu buttons,
+and make it look like the Layan Aurorae title bar. The style overrides libadwaita's internal
+selectors, so a libadwaita update may need changes to it.
 
 ## GTK applications
 

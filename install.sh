@@ -13,7 +13,7 @@ usage() {
 Usage: sudo $(basename "$0") [OPTIONS]
 
 Install Layan KDE theme components (Plasma desktop theme, color scheme,
-look-and-feel / global theme, Konsole, Aurorae, Kvantum, GTK, cursors, wallpapers)
+look-and-feel / global theme, Konsole, Ghostty, Aurorae, Kvantum, GTK, cursors, wallpapers)
 for all users under /usr/share. Must be run as root, so the login screen
 (which runs as its own user) can see the theme too.
 
@@ -50,6 +50,7 @@ LOOKFEEL_DIR="/usr/share/plasma/look-and-feel"
 KVANTUM_DIR="/usr/share/Kvantum"
 WALLPAPER_DIR="/usr/share/wallpapers"
 KONSOLE_DIR="/usr/share/konsole"
+GHOSTTY_DIR="/usr/share/ghostty"
 ICONS_DIR="/usr/share/icons"
 GTK_THEMES_DIR="/usr/share/themes"
 
@@ -137,6 +138,10 @@ done
 echo "Installing Konsole color schemes and profiles..."
 cp -rf "${SRC_DIR}/konsole/"* "${KONSOLE_DIR}/"
 
+echo "Installing Ghostty themes and header bar style..."
+mkdir -p "${GHOSTTY_DIR}/themes"
+cp -rf "${SRC_DIR}/ghostty/"* "${GHOSTTY_DIR}/"
+
 # The GTK themes import Breeze-GTK and only override its colors and corner shapes
 echo "Installing GTK themes (Layan and Layan-light)..."
 mkdir -p "${GTK_THEMES_DIR}"
@@ -217,6 +222,10 @@ echo "  ${GTK_THEMES_DIR}/Layan-light"
 echo "Konsole (Settings -> Konsole -> Profiles -> Layan):"
 echo "  ${KONSOLE_DIR}/Layan.profile + Layan.colorscheme"
 echo "  ${KONSOLE_DIR}/LayanLight.profile + LayanLight.colorscheme"
+echo "Ghostty (theme = Layan or LayanLight in the Ghostty config, see the README):"
+echo "  ${GHOSTTY_DIR}/themes/Layan"
+echo "  ${GHOSTTY_DIR}/themes/LayanLight"
+echo "  ${GHOSTTY_DIR}/layan-titlebar.css"
 
 if [[ -z "$APPLY_THEME" ]]; then
   echo "To activate the global theme now, run as your user:"
